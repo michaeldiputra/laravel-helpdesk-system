@@ -59,3 +59,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('aset', AsetController::class)->except('show')->parameters(['aset' => 'aset']);
     Route::resource('artikel', ArtikelController::class)->except('show')->parameters(['artikel' => 'artikel']);
 });
+
+Route::get('/api/artikel', function () {
+  return \App\Models\Artikel::all();
+});
