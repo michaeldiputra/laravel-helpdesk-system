@@ -61,5 +61,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 Route::get('/api/artikel', function () {
-  return \App\Models\Artikel::all();
+    return \App\Models\Artikel::all();
+});
+
+Route::get('/api/kategori', function () {
+    return \App\Models\Kategori::all();
 });
